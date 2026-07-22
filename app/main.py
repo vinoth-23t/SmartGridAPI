@@ -1,4 +1,5 @@
 from fastapi import FastAPI
+from app.routers import meter
 
 app = FastAPI(
     title="Smart Grid Load Balancing & Forecasting API",
@@ -9,6 +10,8 @@ and monitors grid stability.
 """,
     version="1.0.0"
 )
+
+app.include_router(meter.router)
 
 @app.get("/")
 def root():
