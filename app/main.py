@@ -7,18 +7,19 @@ This API collects smart meter telemetry,
 stores power readings,
 and monitors grid stability.
 """,
-    version="1.0.0",
-    contact={
-        "name": "Vinoth",
-        "email": "vinoth@example.com"
-    },
-    license_info={
-        "name": "MIT"
-    }
+    version="1.0.0"
 )
 
 @app.get("/")
 def root():
     return {
         "message": "Welcome to Smart Grid Load Balancing API"
+    }
+
+@app.get("/health")
+def health():
+    return {
+        "status": "healthy",
+        "server": "running",
+        "version": "1.0.0"
     }
